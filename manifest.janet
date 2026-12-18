@@ -11,8 +11,6 @@
    :entry "main.janet"
    :languages ["kotlin"]
    :extensions {"kotlin" ["kt" "kts"]}
-   :lsp {"kotlin" {:markers ["pom.xml" "build.gradle" "build.gradle.kts" "settings.gradle" "settings.gradle.kts"]
-                   :single-file true}}
    :toolchains [{:id "kotlin.gradle"
                  :language "kotlin"
                  :detect ["build.gradle.kts" "settings.gradle.kts" "build.gradle" "settings.gradle"]

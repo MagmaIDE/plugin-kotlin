@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "kotlin" "treesitter")
-(semantic/register-provider "kotlin" "lsp")
-
 (when-let [dir (dyn :magma/plugin-dir)]
   (dofile (string dir "/task_parser.janet")))
 
@@ -19,8 +17,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "kotlin" {:command "ktlint" :args @["--stdin"]})
 
 # ── Test detection (@Test) & run-gutter ──────────────────────────────────────
 
@@ -75,7 +71,7 @@
 
 (command/define "kotlin-doctor"
   (fn [&]
-    (def tools ["kotlinc" "kotlin" "gradle" "mvn" "kotlin-language-server" "ktlint"])
+    (def tools ["kotlinc" "kotlin" "gradle" "mvn"])
     (def parts @[])
     (each t tools
       (array/push parts (string t ":" (if (toolchain/find-extended t) "ok" "missing"))))
@@ -86,3 +82,5 @@
 (keymap/set "g t" "lsp-type-definition" :kotlin-mode)
 (keymap/set "g i" "lsp-implementation" :kotlin-mode)
 (keymap/set "space c t" "kotlin-run-test-at-cursor" :kotlin-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))
